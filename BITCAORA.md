@@ -124,3 +124,80 @@ document.getElementById("borrar").addEventListener("click", function () {
 | Reconocer, no recordar | No se le facilita al usuario qué información falta para registrarse. | Alta |
 | Accesibilidad | Los textos son pequeños y los botones no son cómodos de interactuar. | Medio |
 | Principios visuales | El botón BORRAR TODO es lo más resaltante de la jerarquía visual. | Medio |
+
+## Ejercicio 3 - Reestructurar el HTML pensando en la persona
+
+### Actualizar el html
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción al taller</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <main class="tarjeta">
+        <img src="img/banner.png" alt="Estudiantes programando en el laboratorio">
+        <h1>Inscríbete al taller</h1>
+        <p class="ayuda">Completa tus datos. Todos los campos son obligatorios.</p>
+        <form id="formulario" novalidate>
+            <fieldset>
+                <legend>1. Tus datos</legend>
+                <label for="nombre">Nombre completo</label>
+                <input id="nombre" type="text" autocomplete="name" required>
+                <label for="correo">Correo electrónico</label>
+                <input id="correo" type="email" autocomplete="email" placeholder="nombre@tecsup.edu.pe" required>
+                <label for="telefono">Celular</label>
+                <input id="telefono" type="tel" placeholder="999 888 777" required>
+            </fieldset>
+            <fieldset>
+                <legend>2. Tu taller</legend>
+                <label for="taller">Elige un taller</label>
+                <select id="taller" required>
+                    <option value="">Selecciona una opción</option>
+                    <optgroup label="Control de versiones">
+                        <option>Git</option>
+                        <option>GitHub</option>
+                        <option>Markdown</option>
+                    </optgroup>
+                    <optgroup label="Desarrollo web">
+                        <option>HTML</option>
+                        <option>CSS</option>
+                        <option>JavaScript</option>
+                        <option>React</option>
+                        <option>Node.js</option>
+                        <option>APIs</option>
+                    </optgroup>
+                    <optgroup label="Diseño y calidad">
+                        <option>Figma</option>
+                        <option>Accesibilidad</option>
+                        <option>Testing</option>
+                    </optgroup>
+                </select>
+            </fieldset>
+            <p id="mensaje" class="mensaje" role="status"></p>
+            <div class="acciones">
+                <button type="submit" class="boton-principal">Inscribirme</button>
+                <button type="reset" class="boton-secundario">Limpiar formulario</button>
+            </div>
+        </form>
+    </main>
+    <script src="app.js"></script>
+</body>
+
+</html>
+```
+
+| Cambio | Principio | Por qué ayuda |
+| --- | --- | --- |
+| `<label>` en lugar de `placeholder` | Reconocer, no recordar | La etiqueta no desaparece al escribir; la persona no tiene que recordar qué iba en cada campo. |
+| «Inscribirme» en lugar de «ok» y un título que habla de tú | Coincidencia con el mundo real | Se usa el lenguaje de quien se inscribe, no el del sistema («procesar la solicitud»). |
+| `<optgroup>` con 3 categorías | Ley de Hick | Más opciones a la vez significan más tiempo para decidir. Agrupadas, primero eliges la categoría y después el taller. |
+| Dos `<fieldset>` numerados | Ley de Miller | Recordamos unos 7 elementos a la vez. Dividir el formulario en bloques cortos reduce la carga de memoria. |
+| `type="email"`, `required` y ejemplo de formato | Prevención de errores | El navegador ya sabe qué es un correo válido y la persona ve el formato esperado antes de escribir. |
+| `alt` en la imagen | Accesibilidad | Un lector de pantalla lee el texto alternativo a quien no puede ver la imagen. |
