@@ -244,3 +244,138 @@ formulario.addEventListener("reset", function (evento) {
 });
 
 ```
+
+## Ejercicio 5 -  Principios visuales, ley de Fitts y accesibilidad en el CSS
+
+### Actualizar el estilos.css
+```css
+:root {
+  --color-primario: #0b5cad;
+  --color-texto: #1f2933;
+  --color-suave: #52606d;
+  --color-borde: #9aa5b1;
+  --color-fondo: #f4f6f8;
+  --color-error: #b42318;
+  --color-exito: #067647;
+  --espacio: 16px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: var(--espacio);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+.tarjeta {
+  max-width: 480px;
+  margin: 32px auto;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.tarjeta img {
+  width: 100%;
+  border-radius: 8px;
+}
+h1 {
+  font-size: 28px;
+  margin: 16px 0 4px;
+}
+.ayuda {
+  color: var(--color-suave);
+  margin: 0 0 24px;
+}
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+legend {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0 4px;
+}
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+}
+.validado input:invalid,
+.validado select:invalid {
+  border: 2px solid var(--color-error);
+}
+.acciones {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+button {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.boton-principal {
+  flex: 1;
+  background: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  font-weight: bold;
+}
+.boton-principal:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.boton-secundario {
+  background: transparent;
+  color: var(--color-suave);
+  border: 1px solid var(--color-borde);
+}
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+.mensaje {
+  min-height: 24px;
+  font-weight: bold;
+}
+.mensaje.error {
+  color: var(--color-error);
+}
+.mensaje.exito {
+  color: var(--color-exito);
+}
+.mensaje.info {
+  color: var(--color-primario);
+}
+```
+
+| Principio | Dónde está en el código |
+| --- | --- |
+| Jerarquía visual | `h1` de `28px` frente a texto de `16px`; el botón principal relleno y el secundario solo con borde. |
+| Color | Variables en `:root`: un solo color primario para la acción, rojo solo para errores y verde solo para éxito. |
+| Tipografía | Arial a `16px` con `line-height: 1.5`. Nada por debajo de `16px` en campos y botones. |
+| Espaciado | Múltiplos de 8 (8, 16, 24, 32): más aire entre bloques que dentro de un bloque. |
+| Ley de Fitts | El botón principal crece con `flex: 1` y queda separado `24px` de «Limpiar» para no pulsarlo por error. |
+| Tamaño táctil | `min-height: 44px` en campos y botones: cómodos de tocar con el dedo. |
+| Contraste | Texto `#1f2933` sobre blanco (más de 14:1) en lugar de `#b5b5b5` (menos de 2:1). |
+| Foco visible | `:focus-visible` dibuja un borde naranja de `3px` al navegar con Tab, en lugar de `outline: none`. |
+
+
