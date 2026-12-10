@@ -378,4 +378,22 @@ button {
 | Contraste | Texto `#1f2933` sobre blanco (más de 14:1) en lugar de `#b5b5b5` (menos de 2:1). |
 | Foco visible | `:focus-visible` dibuja un borde naranja de `3px` al navegar con Tab, en lugar de `outline: none`. |
 
+## Ejercicio 6 - Verificar la accesibilidad y publicar con GitHub Pages
+
+> Que algo «se vea bien» en tu pantalla no prueba que sea accesible. Hoy lo compruebas con dos pruebas manuales y una herramienta automática, y luego lo publicas para que cualquiera lo use desde su celular.
+
+1. Prueba de teclado. Recarga la página, deja el mouse a un lado y recorre todo el formulario solo con Tab, Shift + Tab, las flechas y Enter.
+
+    ***Resultado esperado**: Siempre ves un borde naranja sobre el elemento activo y puedes inscribirte sin tocar el mouse.*
+
+2. Prueba de contraste. Haz clic derecho sobre el texto gris de ayuda (debajo del título) › Inspeccionar. En el panel Styles, dentro de la regla .ayuda, haz clic en el cuadrito de color que aparece junto a color y despliega la flecha de Contrast ratio.
+    
+    ***Resultado esperado**: «Contrast ratio» de aproximadamente 6.4, con una marca verde en AA. La línea AAA aparece sin marca.*
+    > AA es el nivel mínimo que exigen las pautas WCAG: 4.5:1 para texto normal. AAA es un nivel mejorado que pide 7:1. Este curso exige AA. Si inspeccionas el título o las etiquetas (texto #1f2933, unos 14.7:1) verás las dos marcas. Atajo: con Ctrl + Shift + C y el mouse sobre cualquier texto, el recuadro emergente muestra su contraste.
+3. Auditoría con Lighthouse. Pulsa F12 y abre la pestaña Lighthouse (si no aparece, búscala en el botón »). Marca solo Accessibility, elige Desktop y pulsa Analyze page load.
+    
+    ***Resultado esperado**: Un puntaje de Accesibilidad de 90 o más, en verde.*
+    > Lighthouse revisa de forma automática el contraste, los alt, las etiquetas de los campos y el idioma de la página, entre otras cosas. Un 100 no significa que la página sea perfecta: solo que pasó las reglas que una máquina puede comprobar. La prueba de teclado sigue siendo tuya.
+
+![Ejercicio 6 Auditoria](src/screenshots/Ejercicio6_Auditoria.PNG)
 
