@@ -99,3 +99,28 @@ document.getElementById("borrar").addEventListener("click", function () {
 ### Abrir pagina
 
 ![Screenshot_Pagina](src/screenshots/Ejercicio1_Pagina.PNG)
+
+
+## Ejercicio 2 - Auditar la interfaz con las heurísticas de Nielsen
+
+> La heurística es una técnica o regla práctica para resolver problemas, tomar decisiones o hacer descubrimientos de forma rápida, usando atajos mentales o métodos aproximados en lugar de un análisis exhaustivo
+
+### Heurísticas de Nielsen
+
+**Usar la página como usuario**. Haz estas cinco pruebas y fíjate en lo que pasa:
+
+- Escribe tu nombre y pasa al siguiente campo. ¿Sigues viendo qué dato iba en el primero?
+- En el correo escribe correo-sin-arroba y pulsa ok. ¿Te avisa algo la página?
+- Llena todo y pulsa ok. ¿Sabes si te inscribiste?
+- Pulsa la tecla Tab varias veces. ¿Ves en qué elemento estás?
+- Busca «Figma» en la lista de talleres y luego haz clic en BORRAR TODO. ¿Te pidió confirmar? ¿Puedes deshacer?
+
+| Heurstica | Problema que encontraste | Gravedad
+| ---- | ---- | ---- |
+| Visibilidad del estado | Al pulsar <<ok>> no aparece ningún mensaje: no sé si me inscribí | Alta |
+| Coincidencia con el mundo real | No se avisa que un correo sin arroba no es posible o un mensaje de error. | Alta |
+| Control y libertad | El botón BORRAR TODO  | Medio|
+| Prevención de errores | El botón de BORRAR TODO no ofrece una ventana de confirmación o deshacer el cambio.| Baja |
+| Reconocer, no recordar | No se le facilita al usuario qué información falta para registrarse. | Alta |
+| Accesibilidad | Los textos son pequeños y los botones no son cómodos de interactuar. | Medio |
+| Principios visuales | El botón BORRAR TODO es lo más resaltante de la jerarquía visual. | Medio |
