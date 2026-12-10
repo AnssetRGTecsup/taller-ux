@@ -201,3 +201,46 @@ document.getElementById("borrar").addEventListener("click", function () {
 | Dos `<fieldset>` numerados | Ley de Miller | Recordamos unos 7 elementos a la vez. Dividir el formulario en bloques cortos reduce la carga de memoria. |
 | `type="email"`, `required` y ejemplo de formato | Prevención de errores | El navegador ya sabe qué es un correo válido y la persona ve el formato esperado antes de escribir. |
 | `alt` en la imagen | Accesibilidad | Un lector de pantalla lee el texto alternativo a quien no puede ver la imagen. |
+
+## Ejercicio 4 - Visibilidad del estado, prevención de errores y control
+
+### Acualizar el app.js
+```js
+const formulario = document.getElementById("formulario");
+const mensaje = document.getElementById("mensaje");
+const boton = formulario.querySelector(".boton-principal");
+function mostrarMensaje(texto, tipo) {
+  mensaje.textContent = texto;
+  mensaje.className = "mensaje " + tipo;
+}
+formulario.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+  formulario.classList.add("validado");
+  if (!formulario.checkValidity()) {
+    mostrarMensaje("Revisa los campos marcados en rojo.", "error");
+    formulario.querySelector("input:invalid, select:invalid").focus();
+    return;
+  }
+  boton.disabled = true;
+  boton.textContent = "Enviando...";
+  mostrarMensaje("Enviando tu inscripción...", "info");
+  setTimeout(function () {
+    boton.disabled = false;
+    boton.textContent = "Inscribirme";
+    const taller = document.getElementById("taller").value;
+    mostrarMensaje(
+      "¡Listo! Quedaste inscrito en el taller de " + taller + ".",
+      "exito",
+    );
+  }, 1500);
+});
+formulario.addEventListener("reset", function (evento) {
+  if (!confirm("¿Seguro que quieres borrar todos los datos del formulario?")) {
+    evento.preventDefault();
+    return;
+  }
+  formulario.classList.remove("validado");
+  mostrarMensaje("Formulario limpio. Puedes empezar de nuevo.", "info");
+});
+
+```
